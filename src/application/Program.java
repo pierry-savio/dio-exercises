@@ -3,27 +3,41 @@ package application;
 import java.util.Locale;
 import java.util.Scanner;
 
-import entities.ContaTerminal;
+import application.exception.ParametrosInvalidosException;
 
 public class Program {
 
 	public static void main(String[] args) {
 		
 		Locale.setDefault(Locale.US);
-		Scanner sc = new Scanner(System.in);
+		Scanner scan = new Scanner(System.in);
 		
-		System.out.print("Número da Agência: ");
-		int numero = sc.nextInt();
-		System.out.print("Nome da Agência: ");
-		sc.nextLine();
-		String agencia = sc.nextLine();
-		System.out.print("Nome do Cliente: ");
-		String nomeCliente = sc.nextLine();
-		System.out.print("Saldo da Conta: ");
-		Double saldo = sc.nextDouble();
-		System.out.println();
-		System.out.println(new ContaTerminal(numero, agencia, nomeCliente, saldo));	
+		try {
+			System.out.print("Envie o número 1: ");
+			int n1 = scan.nextInt();
+			System.out.print("Envie o número 2: ");
+			int n2 = scan.nextInt();
+			System.out.println();
+			contar(n1, n2);
+		}
+		catch(ParametrosInvalidosException e) {
+			System.out.println(e.getMessage());
+		}
+		finally {
+			scan.close();
+		}
+	}
 	
-		sc.close();
+	public static void contar(int n1, int n2) throws ParametrosInvalidosException{
+		
+		if (n2 > n1) {
+		
+			for (int i = n1; i<n2; i++) {
+				System.out.println("Imprimindo o número " + i);
+			}		
+		}
+		else {
+			throw new ParametrosInvalidosException("O segundo parâmetro deve ser maior que o primeiro");
+		}
 	}
 }
